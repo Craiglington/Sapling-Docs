@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 import { OverlayService } from "../../../services/overlay.service";
 import overlayStyles from "./../../../styles/overlay.css?raw";
 import tooltipStyles from "./tooltip.component.css?raw";
@@ -6,7 +6,7 @@ import tooltipTemplate from "./tooltip.component.html?raw";
 
 export class TooltipComponent extends Component {
   static observedAttributes = ["tooltip"];
-  private _visible = new Value(false);
+  private _visible = new Field(false);
   private target?: HTMLSlotElement;
   private tooltipElement?: HTMLSlotElement;
 
@@ -33,7 +33,7 @@ export class TooltipComponent extends Component {
     this.tooltipElement =
       this.getChild<HTMLSlotElement>("#tooltip") || undefined;
     if (this.tooltipElement) {
-      this._visible.bindElementClass(
+      this._visible.bindElementClassWith(
         this.tooltipElement,
         "hidden",
         (value) => !value

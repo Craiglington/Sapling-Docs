@@ -1,11 +1,11 @@
-import { Component, RouterService, Value } from "@craiglington/sapling";
+import { Component, Router, Field} from "@craiglington/sapling";
 
 import template from "./router-link.component.html?raw";
 import styles from "./router-link.component.css?raw";
 
 export class RouterLinkComponent extends Component {
   static observedAttributes = ["route"];
-  route = new Value("");
+  route = new Field("");
 
   constructor() {
     super({
@@ -22,7 +22,7 @@ export class RouterLinkComponent extends Component {
       this.route.bindElementAttribute(link, "href");
       link?.addEventListener("click", (event: Event) => {
         event.preventDefault();
-        RouterService.route(this.route.value);
+        Router.route(this.route.value);
       });
     }
   }

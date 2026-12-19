@@ -1,9 +1,9 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 import template from "./side-nav.component.html?raw";
 import styles from "./side-nav.component.css?raw";
 
 export class SideNavComponent extends Component {
-  private _showNav = new Value(false);
+  private _showNav = new Field(false);
 
   constructor() {
     super({

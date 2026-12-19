@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 import styles from "./dropdown-menu.component.css?raw";
 import template from "./dropdown-menu.component.html?raw";
 
@@ -6,7 +6,7 @@ export class DropdownMenuComponent extends Component {
   static observedAttributes = ["title", "height"];
   private titleElement?: HTMLSpanElement;
   private dropdownMenuElement?: HTMLDivElement;
-  private _visible = new Value(false);
+  private _visible = new Field(false);
 
   constructor() {
     super({

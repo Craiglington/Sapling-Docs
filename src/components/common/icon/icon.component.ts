@@ -1,13 +1,13 @@
 import { Icons } from "./icons";
 import { Component } from "@craiglington/sapling";
-import { Value } from "@craiglington/sapling";
+import { Field } from "@craiglington/sapling";
 
 import iconTemplate from "./icon.component.html?raw";
 import iconStyles from "./icon.component.css?raw";
 
 export class IconComponent extends Component {
   static observedAttributes = ["icon"];
-  private _icon = new Value<keyof typeof Icons>("empty");
+  private _icon = new Field<keyof typeof Icons>("empty");
 
   constructor() {
     super({
@@ -21,7 +21,7 @@ export class IconComponent extends Component {
 
     const svg = this.getChild("svg");
     if (svg) {
-      this._icon.bindElementAttribute(
+      this._icon.bindElementAttributeWith(
         svg,
         "viewBox",
         (value) => Icons[value].viewBox
@@ -30,7 +30,7 @@ export class IconComponent extends Component {
 
     const path = this.getChild("path");
     if (path) {
-      this._icon.bindElementAttribute(path, "d", (value) => Icons[value].d);
+      this._icon.bindElementAttributeWith(path, "d", (value) => Icons[value].d);
     }
   }
 

@@ -1,11 +1,11 @@
 import homeTemplate from "./home.component.html?raw";
 import homeStyles from "./home.component.css?raw";
-import { Component, RouterService, Value } from "@craiglington/sapling";
+import { Component, Router, Field } from "@craiglington/sapling";
 import { SLOGAN, TITLE } from "../../../constants";
 
 export class HomeComponent extends Component {
-  appTitle = new Value(`${TITLE} LOGO`);
-  appSlogan = new Value(SLOGAN);
+  appTitle = new Field(`${TITLE} LOGO`);
+  appSlogan = new Field(SLOGAN);
 
   constructor() {
     super({
@@ -30,7 +30,7 @@ export class HomeComponent extends Component {
     const getStartedButton = this.getChild<HTMLButtonElement>("#get-started");
     if (getStartedButton) {
       getStartedButton.addEventListener("click", () => {
-        RouterService.route("/sapling/getting-started");
+        Router.route("/sapling/getting-started");
       });
     }
   }

@@ -1,4 +1,4 @@
-import { Component, RouterService, Value } from "@craiglington/sapling";
+import { Component, Router, Field } from "@craiglington/sapling";
 import type { IconComponent } from "../common/icon/icon.component";
 import { TooltipComponent } from "../common/tooltip/tooltip.component";
 import headerStyles from "./header.component.css?raw";
@@ -6,8 +6,7 @@ import headerTemplate from "./header.component.html?raw";
 import { StateService, type Theme } from "../../services/state.service";
 
 export class HeaderComponent extends Component {
-  theme: Value<Theme> = new Value("dark");
-  appEmojiIcon = new Value("ICON");
+  theme: Field<Theme> = new Field("dark");
 
   constructor() {
     super({
@@ -27,7 +26,7 @@ export class HeaderComponent extends Component {
     if (menuButton) {
       // Set click listener
       menuButton.addEventListener("click", () => {
-        StateService.dispatch("showNav", (value) => !value);
+        StateService.dispatchWithCallback("showNav", (value) => !value);
       });
     }
 
@@ -35,11 +34,8 @@ export class HeaderComponent extends Component {
     if (homeButton) {
       // Set click listener
       homeButton.addEventListener("click", () => {
-        RouterService.route("/");
+        Router.route("/");
       });
-
-      // Set icon
-      this.appEmojiIcon.bindElementProperty(homeButton, "innerHTML");
     }
 
     const searchButton = this.getChild<HTMLButtonElement>("#search-button");
@@ -51,7 +47,7 @@ export class HeaderComponent extends Component {
     if (themeButton) {
       // Set click listener
       themeButton.addEventListener("click", () => {
-        StateService.dispatch("theme", (theme) =>
+        StateService.dispatchWithCallback("theme", (theme) =>
           theme === "dark" ? "light" : "dark"
         );
       });
@@ -67,7 +63,7 @@ export class HeaderComponent extends Component {
       // Set tooltip
       const themeTooltip = this.getChild<TooltipComponent>("#theme-tooltip");
       if (themeTooltip) {
-        this.theme.bindElementAttribute(themeTooltip, "tooltip", (theme) =>
+        this.theme.bindElementAttributeWith(themeTooltip, "tooltip", (theme) =>
           theme === "dark" ? "Light Mode" : "Dark Mode"
         );
       }

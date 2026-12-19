@@ -1,4 +1,4 @@
-import { Component } from "@craiglington/sapling";
+import { Component, Router } from "@craiglington/sapling";
 import { CodeBlockComponent } from "./components/common/code-block/code-block.component";
 import { CodeSnippetComponent } from "./components/common/code-snippet/code-snippet.component";
 import { DividerComponent } from "./components/common/divider/divider.component";
@@ -16,23 +16,83 @@ import { ComponentComponent } from "./components/routes/sapling/component/compon
 import { GettingStartedComponent } from "./components/routes/sapling/getting-started/getting-started.component";
 import styles from "./styles.css?raw";
 
-// Add global style sheets.
-Component.addGlobalStyleSheet(styles);
+Component.init({
+  globalStyles: [styles],
+  components: [
+    {
+      name: "app-main",
+      constructor: MainComponent
+    },
+    {
+      name: "app-home",
+      constructor: HomeComponent
+    },
+    {
+      name: "app-getting-started",
+      constructor: GettingStartedComponent
+    },
+    {
+      name: "app-component",
+      constructor: ComponentComponent
+    },
+    {
+      name: "app-code-block",
+      constructor: CodeBlockComponent
+    },
+    {
+      name: "app-code-snippet",
+      constructor: CodeSnippetComponent
+    },
+    {
+      name: "app-divider",
+      constructor: DividerComponent
+    },
+    {
+      name: "app-dropdown-menu",
+      constructor: DropdownMenuComponent
+    },
+    {
+      name: "app-icon",
+      constructor: IconComponent
+    },
+    {
+      name: "app-menu",
+      constructor: MenuComponent
+    },
+    {
+      name: "app-router-link",
+      constructor: RouterLinkComponent
+    },
+    {
+      name: "app-side-nav",
+      constructor: SideNavComponent
+    },
+    {
+      name: "app-tooltip",
+      constructor: TooltipComponent
+    },
+    {
+      name: "app-footer",
+      constructor: FooterComponent
+    },
+    {
+      name: "app-header",
+      constructor: HeaderComponent
+    }
+  ]
+});
 
-// Add components as custom elements.
-window.customElements.define("app-main", MainComponent);
-window.customElements.define("app-home", HomeComponent);
-window.customElements.define("app-getting-started", GettingStartedComponent);
-window.customElements.define("app-component", ComponentComponent);
-
-window.customElements.define("app-code-block", CodeBlockComponent);
-window.customElements.define("app-code-snippet", CodeSnippetComponent);
-window.customElements.define("app-divider", DividerComponent);
-window.customElements.define("app-dropdown-menu", DropdownMenuComponent);
-window.customElements.define("app-icon", IconComponent);
-window.customElements.define("app-menu", MenuComponent);
-window.customElements.define("app-router-link", RouterLinkComponent);
-window.customElements.define("app-side-nav", SideNavComponent);
-window.customElements.define("app-tooltip", TooltipComponent);
-window.customElements.define("app-footer", FooterComponent);
-window.customElements.define("app-header", HeaderComponent);
+Router.init([
+  {
+    path: new RegExp(/^\/sapling\/?$/),
+    component: HomeComponent
+  },
+  {
+    path: new RegExp(/^\/sapling\/getting-started\/?$/),
+    component: GettingStartedComponent
+  },
+  {
+    path: new RegExp(/^\/sapling\/component\/?$/),
+    component: ComponentComponent
+  }
+], "/sapling");

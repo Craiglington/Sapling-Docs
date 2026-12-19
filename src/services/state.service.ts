@@ -1,10 +1,10 @@
-import { State } from "@craiglington/sapling";
+import { Container } from "@craiglington/sapling";
 
 export type Theme = "light" | "dark";
 export type Layout = "horizontal" | "vertical";
 
 export class StateService {
-  private static state = new State<{
+  private static stateContainer = new Container<{
     theme: Theme;
     mobile: boolean;
     layout: Layout;
@@ -17,20 +17,24 @@ export class StateService {
   });
 
   private static windowResizeEvent = () => {
-    StateService.state.dispatchValue("mobile", window.innerWidth <= 450);
-    StateService.state.dispatchValue(
+    this.stateContainer.dispatch("mobile", window.innerWidth <= 450);
+    this.stateContainer.dispatch(
       "layout",
       window.innerWidth >= window.innerHeight ? "horizontal" : "vertical"
     );
   };
 
+  public static subscribe = StateService.stateContainer.subscribe.bind(StateService.stateContainer);
+  public static dispatch = StateService.stateContainer.dispatch.bind(StateService.stateContainer);
+  public static dispatchWithCallback = StateService.stateContainer.dispatchWithCallback.bind(StateService.stateContainer);
+
   static {
     const storedTheme = localStorage.getItem("theme");
-    StateService.state.dispatchValue(
+    this.stateContainer.dispatch(
       "theme",
       storedTheme === "dark" ? storedTheme : "light"
     );
-    StateService.state.subscribe("theme", (currentTheme) => {
+    this.stateContainer.subscribe("theme", (currentTheme) => {
       if (currentTheme === "dark") {
         window.document.documentElement.classList.add("dark");
         localStorage.setItem("theme", "dark");
@@ -40,11 +44,7 @@ export class StateService {
       }
     });
 
-    StateService.windowResizeEvent();
-    window.addEventListener("resize", StateService.windowResizeEvent);
+    this.windowResizeEvent();
+    window.addEventListener("resize", this.windowResizeEvent);
   }
-
-  public static dispatch = StateService.state.dispatch;
-  public static dispatchValue = StateService.state.dispatchValue;
-  public static subscribe = StateService.state.subscribe;
 }

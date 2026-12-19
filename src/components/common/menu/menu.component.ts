@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 import { OverlayService } from "../../../services/overlay.service";
 import overlayStyles from "./../../../styles/overlay.css?raw";
 import menuStyles from "./menu.component.css?raw";
@@ -6,7 +6,7 @@ import menuTemplate from "./menu.component.html?raw";
 
 export class MenuComponent extends Component {
   private menu?: HTMLDivElement;
-  private _visible = new Value(false);
+  private _visible = new Field(false);
 
   constructor() {
     super({
@@ -20,7 +20,7 @@ export class MenuComponent extends Component {
 
     const menuBackground = this.getChild<HTMLDivElement>("#menu-background");
     if (menuBackground) {
-      this._visible.bindElementClass(
+      this._visible.bindElementClassWith(
         menuBackground,
         "hidden",
         (visible) => !visible

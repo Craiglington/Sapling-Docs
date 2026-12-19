@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 
 import template from "./code-snippet.component.html?raw";
 import styles from "./code-snippet.component.css?raw";
@@ -6,7 +6,7 @@ import { TooltipComponent } from "../tooltip/tooltip.component";
 import { CodeService } from "../../../services/code.service";
 
 export class CodeSnippetComponent extends Component {
-  private tooltip = new Value("");
+  private tooltip = new Field("");
 
   constructor() {
     super({

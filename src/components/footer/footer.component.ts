@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 import {
   DOCUMENTATION_SOURCE_CODE_URL,
   NPM_URL,
@@ -11,7 +11,7 @@ import footerStyles from "./footer.component.css?raw";
 import footerTemplate from "./footer.component.html?raw";
 
 export class FooterComponent extends Component {
-  private appTitle = new Value(`${TITLE} LOGO`);
+  private appTitle = new Field(`${TITLE} LOGO`);
 
   constructor() {
     super({

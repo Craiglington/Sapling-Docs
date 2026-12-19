@@ -1,4 +1,4 @@
-import { Component, Value } from "@craiglington/sapling";
+import { Component, Field } from "@craiglington/sapling";
 
 import template from "./code-block.component.html?raw";
 import styles from "./code-block.component.css?raw";
@@ -6,7 +6,7 @@ import { TooltipComponent } from "../tooltip/tooltip.component";
 import { CodeService } from "../../../services/code.service";
 
 export class CodeBlockComponent extends Component {
-  private tooltip = new Value("");
+  private tooltip = new Field("");
   constructor() {
     super({
       template: template,
