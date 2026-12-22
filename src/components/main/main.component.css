@@ -1,17 +1,8 @@
 :host {
-  display: contents;
   height: 100%;
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-}
-
-app-header {
-  height: 55px;
-}
-
-main {
-  overflow-y: auto;
 }
 
 app-router-link {
@@ -38,9 +29,6 @@ app-router-link:focus {
 #side-nav-container {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
 }

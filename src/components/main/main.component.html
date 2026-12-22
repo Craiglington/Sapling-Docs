@@ -1,5 +1,5 @@
 <app-header></app-header>
-<main class="spacer">
+<main class="spacer scrollable">
   <app-side-nav>
     <div id="side-nav" slot="side-nav">
       <!-- SAPLING LIBRARY -->
@@ -27,7 +27,7 @@
         <button class="dropdown-button">Router</button>
       </app-router-link>
     </div>
-    <div id="side-nav-container">
+    <div id="side-nav-container" class="flex-column">
       <sapling-router></sapling-router>
       <div class="spacer"></div>
       <app-footer></app-footer>

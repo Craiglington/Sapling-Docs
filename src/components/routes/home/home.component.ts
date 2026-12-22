@@ -4,7 +4,7 @@ import { Component, Router, Field } from "@craiglington/sapling";
 import { SLOGAN, TITLE } from "../../../constants";
 
 export class HomeComponent extends Component {
-  appTitle = new Field(`${TITLE} LOGO`);
+  appTitle = new Field(`${TITLE}`);
   appSlogan = new Field(SLOGAN);
 
   constructor() {
@@ -27,7 +27,7 @@ export class HomeComponent extends Component {
       this.appSlogan.bindElementProperty(sloganElement, "innerText");
     }
 
-    const getStartedButton = this.getChild<HTMLButtonElement>("#get-started");
+    const getStartedButton = this.getChild<HTMLButtonElement>("#get-started-button");
     if (getStartedButton) {
       getStartedButton.addEventListener("click", () => {
         Router.route("/sapling/getting-started");

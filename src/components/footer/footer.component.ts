@@ -11,7 +11,7 @@ import footerStyles from "./footer.component.css?raw";
 import footerTemplate from "./footer.component.html?raw";
 
 export class FooterComponent extends Component {
-  private appTitle = new Field(`${TITLE} LOGO`);
+  private appTitle = new Field(`${TITLE}`);
 
   constructor() {
     super({

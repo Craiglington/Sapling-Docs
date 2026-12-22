@@ -7,6 +7,7 @@ export default defineConfig({
       typescript: true
     })
   ],
+  base: "/sapling/",
   publicDir: "assets",
   server: {
     port: 4200,

@@ -14,36 +14,8 @@
 
 /* THEME */
 :root {
-  color-scheme: dark;
-  --primary-lightest: #313538;
-  --primary-lighter: #292d30;
-  --primary-light: #212528;
-  --primary: #191d20;
-  --primary-dark: #111518;
-  --primary-darker: #090d10;
-  --primary-darkest: #010508;
-
-  --secondary-lightest: #d5ffee;
-  --secondary-lighter: #cdffe6;
-  --secondary-light: #c5ffde;
-  --secondary: #bdffd6;
-  --secondary-dark: #b5f7ce;
-  --secondary-darker: #adefc6;
-  --secondary-darkest: #a5e7be;
-
-  --font-family: "Raleway", serif;
-  --font-weight: 400;
-
-  --border-radius: 5px;
-
-  --modal-z-index: 100;
-
-  --line-height: 1.5rem;
-}
-
-:root.light {
   color-scheme: light;
-
+  
   --primary-lightest: #d5ffee;
   --primary-lighter: #cdffe6;
   --primary-light: #c5ffde;
@@ -59,6 +31,35 @@
   --secondary-dark: #111518;
   --secondary-darker: #090d10;
   --secondary-darkest: #010508;
+
+  --font-family: "Raleway", serif;
+  --font-weight: 400;
+
+  --border-radius: 5px;
+
+  --modal-z-index: 100;
+
+  --line-height: 1.5rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --primary-lightest: #313538;
+  --primary-lighter: #292d30;
+  --primary-light: #212528;
+  --primary: #191d20;
+  --primary-dark: #111518;
+  --primary-darker: #090d10;
+  --primary-darkest: #010508;
+
+  --secondary-lightest: #d5ffee;
+  --secondary-lighter: #cdffe6;
+  --secondary-light: #c5ffde;
+  --secondary: #bdffd6;
+  --secondary-dark: #b5f7ce;
+  --secondary-darker: #adefc6;
+  --secondary-darkest: #a5e7be;
 }
 
 html,
@@ -99,6 +100,19 @@ button:disabled {
 
 .spacer {
   flex: 1 1 auto;
+}
+
+.scrollable {
+  overflow: auto;
+}
+
+.flex-row {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
 }
 
 .icon-button {
